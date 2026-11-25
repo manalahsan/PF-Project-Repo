@@ -1,4 +1,13 @@
+<<<<<<< Updated upstream
 #include<SFML/Graphics.hpp>
+=======
+<<<<<<< HEAD
+﻿#include<SFML/Graphics.hpp>
+#include <SFML/Audio.hpp>
+=======
+#include<SFML/Graphics.hpp>
+>>>>>>> 4d25b2cd37182a2482bc5febf43df8c1e2222b09
+>>>>>>> Stashed changes
 #include<cstdlib>  //random
 #include<ctime>
 #include <iostream>
@@ -103,6 +112,7 @@ int main()
 		!b_playsetTex.loadFromFile("sprites/b_playset.png") ||
 		!wallTex.loadFromFile("sprites/wall.png"))
 	{
+<<<<<<< Updated upstream
 		cerr << "Failed to load sprites!" << endl;
 		return -1;
 	}
@@ -201,10 +211,264 @@ int main()
 		//make window interactable
 		while (std::optional event = window.pollEvent())
 		{
+=======
+<<<<<<< HEAD
+
+	
+		srand(static_cast<unsigned>(time(0))); //different sequence each program run
+	
+		//create a window       //first parameter l& w, 2nd is title
+		sf::RenderWindow window(sf::VideoMode({ 800,600 }), "Cat Game");
+		//make window interactable-->handle events
+	
+	
+		 //in sfml 3 we have to load the textures first, then assign
+		 //alt would be make a func that loads texture and call that
+	
+		// GAME AUDIO
+		sf::Music music;
+		if (!music.openFromFile("audio/cafe.wav"))  
+		{
+			cout << "Failed to load music!" << endl;
+			return -1;
+			
+		}
+		music.setLooping(true);
+		music.setVolume(50.0f); 
+		music.play();
+
+		sf::SoundBuffer clickbuff("audio/pop.mp3");
+		sf::Sound click(clickbuff);
+
+	
+
+	
+		sf::Texture idleTex, sleepTex, bowlTex, bedTex, yarnTex, playsetTex;
+		sf::Texture b_bowlTex, b_bedTex, b_yarnTex, b_playsetTex, wallTex;
+	
+		if (!idleTex.loadFromFile("sprites/idle.png") ||
+			!sleepTex.loadFromFile("sprites/sleep.png") ||
+			!bowlTex.loadFromFile("sprites/bowl.png") ||
+			!bedTex.loadFromFile("sprites/bed.png") ||
+			!yarnTex.loadFromFile("sprites/yarn.png") ||
+			!playsetTex.loadFromFile("sprites/playset.png") ||
+			!b_bowlTex.loadFromFile("sprites/b_bowl.png") ||
+			!b_bedTex.loadFromFile("sprites/b_bed.png") ||
+			!b_yarnTex.loadFromFile("sprites/b_yarn.png") ||
+			!b_playsetTex.loadFromFile("sprites/b_playset.png") ||
+			!wallTex.loadFromFile("sprites/wall.png"))
+		{
+			cerr << "Failed to load sprites!" << endl;
+			return -1;
+		}
+	
+		//intitilazing the font
+		sf::Font font;
+		if (!font.openFromFile("C:/Windows/Fonts/consola.ttf")) {
+			cerr << "Failed to load font!" << endl;
+			return -1;
+		}
+	
+	
+	
+		//intiliazing sprites with textures
+	
+		sf::Sprite idle(idleTex);
+		sf::Sprite sleep(sleepTex);
+		sf::Sprite bowl(bowlTex);
+		sf::Sprite bed(bedTex);
+		sf::Sprite yarn(yarnTex);
+		sf::Sprite playset(playsetTex);
+		sf::Sprite b_bowl(b_bowlTex);
+		sf::Sprite b_bed(b_bedTex);
+		sf::Sprite b_yarn(b_yarnTex);
+		sf::Sprite b_playset(b_playsetTex);
+		sf::Sprite wall(wallTex);
+	
+		idle.setPosition(sf::Vector2f(250, 320));
+		bed.setPosition(sf::Vector2f(540, 200));
+		playset.setPosition(sf::Vector2f(0, 20));
+		bowl.setPosition(sf::Vector2f(70, 450));
+		yarn.setPosition(sf::Vector2f(20, 200));
+	
+		idle.setScale(sf::Vector2f(4.0f, 4.0f));
+		bed.setScale(sf::Vector2f(2.0f, 2.0f));
+		playset.setScale(sf::Vector2f(3.0f, 3.0f));
+		bowl.setScale(sf::Vector2f(3.0f, 3.0f));
+		yarn.setScale(sf::Vector2f(4.0f, 4.0f));
+	
+		wall.setScale(sf::Vector2f(1.3f, 1.3f));
+		wall.setPosition(sf::Vector2f(-120, -100));
+	
+		sf::Vector2f bubblePos(350, 250);
+	
+		b_bed.setPosition(sf::Vector2f(bubblePos));
+		b_bowl.setPosition(sf::Vector2f(bubblePos));
+		b_yarn.setPosition(sf::Vector2f(bubblePos));
+		b_playset.setPosition(sf::Vector2f(bubblePos));
+	
+		sf::Vector2f bubbleScale(4.0f, 4.0f);
+	
+		//hide all task bubble initially
+		b_bed.setScale(sf::Vector2f(0.0f, 0.0f));
+		b_bowl.setScale(sf::Vector2f(0.0f, 0.0f));
+		b_yarn.setScale(sf::Vector2f(0.0f, 0.0f));
+		b_playset.setScale(sf::Vector2f(0.0f, 0.0f));
+	
+		bool onTime = false;
+	
+		sf::Clock timer;
+		bool check = false;
+		bool tasks[4] = { 0,0,0,0 }; //initally no task is completed/done
+	
+		int random_num = rand() % 4; //0-3
+	
+		cout << random_num << endl;
+	
+		//in order to move the cat
+		sf::Clock actionTimer;
+		bool inAction = false;
+		sf::Vector2f idlePos(250, 320);
+	
+	
+		string message = "";
+		sf::Clock messageTimer;
+		sf::Text msgText(font, "", 28);
+		msgText.setPosition(sf::Vector2f(320, 550));
+		msgText.setFillColor(sf::Color(255,183,203));
+		msgText.setOutlineColor(sf::Color::White);
+		msgText.setOutlineThickness(1.f);
+	
+		//first task before loop
+		switch (random_num)
+		{
+		case 0: b_bowl.setScale(sf::Vector2f(bubbleScale));   break;
+		case 1: b_playset.setScale(sf::Vector2f(bubbleScale)); break;
+		case 2: b_yarn.setScale(sf::Vector2f(bubbleScale));   break;
+		case 3: b_bed.setScale(sf::Vector2f(bubbleScale));    break;
+		}
+	
+	
+	
+		while (window.isOpen())
+		{
+		
+			if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left))
+			{
+				click.play();
+			}
+	
+			
+			//make window interactable
+			while (std::optional event = window.pollEvent())
+=======
+		cerr << "Failed to load sprites!" << endl;
+		return -1;
+	}
+
+	//intitilazing the font
+	sf::Font font;
+	if (!font.openFromFile("C:/Windows/Fonts/consola.ttf")) {
+		cerr << "Failed to load font!" << endl;
+		return -1;
+	}
+
+
+
+	//intiliazing sprites with textures
+
+	sf::Sprite idle(idleTex);
+	sf::Sprite sleep(sleepTex);
+	sf::Sprite bowl(bowlTex);
+	sf::Sprite bed(bedTex);
+	sf::Sprite yarn(yarnTex);
+	sf::Sprite playset(playsetTex);
+	sf::Sprite b_bowl(b_bowlTex);
+	sf::Sprite b_bed(b_bedTex);
+	sf::Sprite b_yarn(b_yarnTex);
+	sf::Sprite b_playset(b_playsetTex);
+	sf::Sprite wall(wallTex);
+
+	idle.setPosition(sf::Vector2f(250, 320));
+	bed.setPosition(sf::Vector2f(540, 200));
+	playset.setPosition(sf::Vector2f(0, 20));
+	bowl.setPosition(sf::Vector2f(70, 450));
+	yarn.setPosition(sf::Vector2f(20, 200));
+
+	idle.setScale(sf::Vector2f(4.0f, 4.0f));
+	bed.setScale(sf::Vector2f(2.0f, 2.0f));
+	playset.setScale(sf::Vector2f(3.0f, 3.0f));
+	bowl.setScale(sf::Vector2f(3.0f, 3.0f));
+	yarn.setScale(sf::Vector2f(4.0f, 4.0f));
+
+	wall.setScale(sf::Vector2f(1.3f, 1.3f));
+	wall.setPosition(sf::Vector2f(-120, -100));
+
+	sf::Vector2f bubblePos(350, 250);
+
+	b_bed.setPosition(sf::Vector2f(bubblePos));
+	b_bowl.setPosition(sf::Vector2f(bubblePos));
+	b_yarn.setPosition(sf::Vector2f(bubblePos));
+	b_playset.setPosition(sf::Vector2f(bubblePos));
+
+	sf::Vector2f bubbleScale(4.0f, 4.0f);
+
+	//hide all task bubble initially
+	b_bed.setScale(sf::Vector2f(0.0f, 0.0f));
+	b_bowl.setScale(sf::Vector2f(0.0f, 0.0f));
+	b_yarn.setScale(sf::Vector2f(0.0f, 0.0f));
+	b_playset.setScale(sf::Vector2f(0.0f, 0.0f));
+
+	bool onTime = false;
+
+	sf::Clock timer;
+	bool check = false;
+	bool tasks[4] = { 0,0,0,0 }; //initally no task is completed/done
+
+	int random_num = rand() % 4; //0-3
+
+	cout << random_num << endl;
+
+	//in order to move the cat
+	sf::Clock actionTimer;
+	bool inAction = false;
+	sf::Vector2f idlePos(250, 320);
+
+
+	string message = "";
+	sf::Clock messageTimer;
+	sf::Text msgText(font, "", 28);
+	msgText.setPosition(sf::Vector2f(289, 550));
+	msgText.setFillColor(sf::Color(255, 183, 203));
+	msgText.setOutlineColor(sf::Color::White);
+	msgText.setOutlineThickness(1.f);
+
+	//first task before loop
+	switch (random_num)
+	{
+	case 0: b_bowl.setScale(sf::Vector2f(bubbleScale));   break;
+	case 1: b_playset.setScale(sf::Vector2f(bubbleScale)); break;
+	case 2: b_yarn.setScale(sf::Vector2f(bubbleScale));   break;
+	case 3: b_bed.setScale(sf::Vector2f(bubbleScale));    break;
+	}
+
+
+
+	while (window.isOpen())
+	{
+
+		//make window interactable
+		while (std::optional event = window.pollEvent())
+		{
+>>>>>>> Stashed changes
 			//while we are interacting..
 			//optitonal to handle things that may or may not be present
 
 			if (event->is<sf::Event::Closed>())
+<<<<<<< Updated upstream
+=======
+>>>>>>> 4d25b2cd37182a2482bc5febf43df8c1e2222b09
+>>>>>>> Stashed changes
 			{
 				window.close();
 			}

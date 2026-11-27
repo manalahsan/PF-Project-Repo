@@ -25,6 +25,19 @@ void updatehappiness(int& happiness, int change) {
 	if (happiness < 0) happiness = 0;
 }
 
+//faster task completion, more happiness
+int getHappinessReward(float seconds) {
+	if (seconds <= 2.0f) {
+		return 15;
+	}
+	else if (seconds <= 4.0f) {
+		return 10;
+	}
+	else {
+		return 5;
+	}
+}
+
 int getRandomNumber(int current)
 { //making sure each num is different from previous
 	int next;

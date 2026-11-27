@@ -18,6 +18,12 @@ using namespace std;
 //right now im doing this by random generated numbers, later it gotta be that shanzey's function passes me 0 or 1 continouky and i continousky 
 //keep checking if the numbers update,
 
+//happiness score. keep the happiness score between 0 and 100
+void updatehappiness(int& happiness, int change) {
+	happiness += change;
+	if (happiness > 100) happiness = 100;
+	if (happiness < 0) happiness = 0;
+}
 
 int getRandomNumber(int current)
 { //making sure each num is different from previous

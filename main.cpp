@@ -81,7 +81,7 @@ void playWithCat(bool tasks[], int current, sf::Sprite& cat, string& message) {
 		tasks[1] = true;
 		cat.setPosition(sf::Vector2f(120, 150));
 		cout << "Task Completed." << endl;
-		message = "You played with the cat<3";
+		message = "You played with the cat <3";
 
 	}
 	else { message = "I don't want to play :("; }
@@ -145,7 +145,7 @@ int main()
 
 	//intitilazing the font
 	sf::Font font;
-	if (!font.openFromFile("C:/Windows/Fonts/consola.ttf")) {
+	if (!font.openFromFile("C:/Windows/Fonts/arial.ttf")) {
 		cerr << "Failed to load font!" << endl;
 		return -1;
 	}
@@ -211,14 +211,35 @@ int main()
 	bool inAction = false;
 	sf::Vector2f idlePos(250, 320);
 
+	//adding a home screen, scoring, end screen
+	int happiness = 50;
+	int completedTasks = 0;
+	int missedTasks = 0;
+	bool onHome = true;
+	bool gameFinished = false;
+	bool startGame = false; //checks if user clicked on start
 
+	//colours we mostly need for backgrounds etc
+	sf::Color dark(48, 57, 56);
+	sf::Color pink(248, 151, 177);
+	sf::Color mint(121, 201, 175);
+	sf::Color paper(255, 250, 248);
+
+	//start button
+	sf::RectangleShape startButton({ 260.f, 58.f });
+	startButton.setPosition({ 270.f, 460.f });
+	startButton.setFillColor(pink);
+	startButton.setOutlineColor(dark);
+	startButton.setOutlineThickness(4.f);
+
+	//text displayed after a task done, missed, done incorrectly etc
 	string message = "";
 	sf::Clock messageTimer;
-	sf::Text msgText(font, "", 28);
-	msgText.setPosition(sf::Vector2f(289, 550));
-	msgText.setFillColor(sf::Color(255, 183, 203));
-	msgText.setOutlineColor(sf::Color::White);
-	msgText.setOutlineThickness(1.f);
+	sf::Text msgText(font, "", 25);
+	msgText.setPosition({ 250.f, 545.f });
+	msgText.setFillColor(paper);
+	msgText.setOutlineColor(dark);
+	msgText.setOutlineThickness(2.f);
 
 	//first task before loop
 	switch (random_num)

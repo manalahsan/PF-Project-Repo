@@ -38,6 +38,13 @@ int getHappinessReward(float seconds) {
 	}
 }
 
+void drawText(sf::RenderWindow& window, sf::Font& font, string words, unsigned /*cannot store -ve values*/ int size, float x, float y, sf::Color color) {
+	sf::Text text(font, words, size);
+	text.setPosition({ x, y });
+	text.setFillColor(color);
+	window.draw(text);
+}
+
 int getRandomNumber(int current)
 { //making sure each num is different from previous
 	int next;

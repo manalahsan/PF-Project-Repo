@@ -666,6 +666,34 @@ int main()
 			continue;
 		}
 
+		if (happiness == 0 || happiness == 100)
+			gameFinished = true;
+
+		if (gameFinished)
+		{
+			window.clear(mint);
+
+			sf::RectangleShape endPanel({ 570.f, 360.f });
+			endPanel.setPosition({ 115.f, 113.f });
+			endPanel.setFillColor(paper);
+			endPanel.setOutlineColor(dark);
+			endPanel.setOutlineThickness(4.f);
+			window.draw(endPanel);
+
+			if (happiness == 100) {
+				drawText(window, font, "YOU WIN!", 40, 290.f, 150.f, pink);
+			}
+			else {
+				drawText(window, font, "GAME OVER", 40, 260.f, 150.f, pink);
+			}
+
+			drawText(window, font, "FINAL HAPPINESS: " + to_string(happiness) + "/100", 21, 240.f, 250.f, dark);
+			drawText(window, font, "DONE: " + to_string(completedTasks) + "\tMISSED: " + to_string(missedTasks), 21, 270.f, 300.f, dark);
+			drawText(window, font, "R = HOME\tESC = EXIT", 17, 290.f, 390.f, dark);
+			window.display();
+			continue;
+		}
+
 		if (inAction && actionTimer.getElapsedTime().asSeconds() > 2.0f) {
 			idle.setPosition(idlePos);
 			idle.setTexture(idleTex);

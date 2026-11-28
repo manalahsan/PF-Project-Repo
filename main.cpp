@@ -639,6 +639,33 @@ int main()
 
 		if (!window.isOpen()) break;
 
+		if (onHome) {
+			window.clear(mint);
+
+			sf::RectangleShape homePanel({ 610.f, 482.f });
+			homePanel.setPosition({ 95.f, 68.f });
+			homePanel.setFillColor(paper);
+			homePanel.setOutlineColor(dark);
+			homePanel.setOutlineThickness(4.f);
+			window.draw(homePanel);
+
+			drawText(window, font, "KOZY KITTEN", 39, 245.f, 91.f, dark);
+			drawText(window, font, "HOW TO PLAY", 23, 313.f, 161.f, pink);
+			drawText(window, font, "WATCH THE CAT'S THOUGHT BUBBLE.", 17, 150.f, 207.f, dark);
+			drawText(window, font, "CLICK THE MATCHING OBJECT:", 17, 150.f, 238.f, dark);
+			drawText(window, font, "BOWL / PLAYSET / YARN / BED", 17, 160.f, 270.f, dark);
+			drawText(window, font, "FAST TASK: +15 OR +10 HP", 17, 150.f, 314.f, dark);
+			drawText(window, font, "SLOW TASK: +5 HP", 17, 150.f, 342.f, dark);
+			drawText(window, font, "WRONG: -5     MISSED: -10", 17, 150.f, 370.f, dark);
+			drawText(window, font, "WIN: 100 HP    LOSE: 0 HP", 17, 150.f, 402.f, dark);
+
+			window.draw(startButton);
+			drawText(window, font, "START GAME", 24, 324.f, 470.f, dark);
+			drawText(window, font, "ENTER = START        ESC = EXIT", 14, 233.f, 558.f, dark);
+			window.display();
+			continue;
+		}
+
 		if (inAction && actionTimer.getElapsedTime().asSeconds() > 2.0f) {
 			idle.setPosition(idlePos);
 			idle.setTexture(idleTex);

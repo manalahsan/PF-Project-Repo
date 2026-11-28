@@ -571,6 +571,27 @@ int main()
 						actionTimer.restart();
 						inAction = true;
 					}
+
+
+					// increasing/decreasing scores for an activity
+					if (inAction) { // an actual activity object was clicked
+						float secondsTaken = timer.getElapsedTime().asSeconds();
+						if (tasks[random_num] && secondsTaken < 5.0f) {
+							int points = getHappinessReward(secondsTaken);
+							updateHappiness(happiness, points);
+							completedTasks++;
+							message += "  +" + to_string(points) + " HP";
+
+							timer.restart(); //reset the timer to start counting for the next task without it being added in the previous one
+						}
+						else if (!tasks[random_num]) {
+							updateHappiness(happiness, -5);
+							message += "  -5 HP";
+						}
+						if (happiness == 0 || happiness == 100) {
+							gameFinished = true;
+						}
+					}
 				}
 		}
 

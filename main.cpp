@@ -595,6 +595,50 @@ int main()
 				}
 		}
 
+		//start new game
+		if (startGame && window.isOpen()) {
+			onHome = false;
+			gameFinished = false;
+			startGame = false;
+			happiness = 50;
+			completedTasks = 0;
+			missedTasks = 0;
+			inAction = false;	// cat isnt performing any activity yet
+			onTime = false;		// clears the previous task's completion-time status
+			check = false;
+			message = "";		// removes previous messages like "Yummyyy. +15 HP" or smth
+
+			idle.setTexture(idleTex);
+			idle.setPosition(idlePos); //resetting cat's appearance and position
+
+			// resetting tasks
+			for (int i = 0; i < 4; i++) {
+				tasks[i] = false;
+			}
+
+			random_num = rand() % 4;
+
+			//hide thought bubbles
+			b_bowl.setScale({ 0.f, 0.f });
+			b_playset.setScale({ 0.f, 0.f });
+			b_yarn.setScale({ 0.f, 0.f });
+			b_bed.setScale({ 0.f, 0.f });
+
+			//showing thought bubble for a new task
+			switch (random_num)
+			{
+			case 0: b_bowl.setScale(bubbleScale); break;
+			case 1: b_playset.setScale(bubbleScale); break;
+			case 2: b_yarn.setScale(bubbleScale); break;
+			case 3: b_bed.setScale(bubbleScale); break;
+			}
+			timer.restart(); // timer = how long player takes to finish task
+			actionTimer.restart(); // actionTimer = how long the cat stays in its activity animation
+			messageTimer.restart();	// messageTimer = how long a task-result message is displayed
+		}
+
+		if (!window.isOpen()) break;
+
 		if (inAction && actionTimer.getElapsedTime().asSeconds() > 2.0f) {
 			idle.setPosition(idlePos);
 			idle.setTexture(idleTex);

@@ -311,7 +311,7 @@ int main()
 	
 		//intitilazing the font
 		sf::Font font;
-		if (!font.openFromFile("C:/Windows/Fonts/consola.ttf")) {
+		if (!font.openFromFile("C:/Windows/Fonts/arial.ttf")) {
 			cerr << "Failed to load font!" << endl;
 			return -1;
 		}
@@ -415,7 +415,7 @@ int main()
 
 	//intitilazing the font
 	sf::Font font;
-	if (!font.openFromFile("C:/Windows/Fonts/consola.ttf")) {
+	if (!font.openFromFile("C:/Windows/Fonts/arial.ttf")) {
 		cerr << "Failed to load font!" << endl;
 		return -1;
 	}
@@ -520,9 +520,30 @@ int main()
 				window.close();
 			}
 
+			if (const auto* key = event->getIf<sf::Event::KeyPressed>()) {
+				if (key->code == sf::Keyboard::Key::Escape) {
+					window.close();
+				}
+				else if (onHome && key->code == sf::Keyboard::Key::Enter) {
+					startGame = true;
+				}
+				else if (gameFinished && key->code == sf::Keyboard::Key::R) {
+					onHome = true; // return to instructions before a new game
+					gameFinished = false;
+				}
+			}
+
 			if (const auto* click = event->getIf<sf::Event::MouseButtonPressed>())   //checks if it was a click auto batata type cons makes it only readable
 				if (click->button == sf::Mouse::Button::Left) {
 					sf::Vector2 mouse = window.mapPixelToCoords(click->position);
+
+					if (onHome) {
+						if (startButton.getGlobalBounds().contains(mouse))
+							startGame = true;
+						continue; // skips checking other objects on the home screen
+					}
+					if (gameFinished || inAction)
+						continue; // ignore input after game finishes or during an animation
 
 					if (isClicked(playset, mouse)) {
 						playWithCat(tasks, random_num, idle, message);

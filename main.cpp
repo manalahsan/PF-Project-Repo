@@ -793,6 +793,31 @@ int main()
 		window.draw(b_bed);
 		window.draw(msgText);
 
+		float barX = 510.f;
+		float barY = 25.f;
+		float barWidth = 240.f;
+		float barHeight = 30.f;
+
+		sf::RectangleShape barOuter({ barWidth, barHeight });
+		barOuter.setPosition({ barX, barY });
+		barOuter.setFillColor(dark);
+		barOuter.setOutlineColor(sf::Color::White);
+		barOuter.setOutlineThickness(4.f);
+		window.draw(barOuter);
+
+		sf::RectangleShape barEmpty({ barWidth - 8.f, barHeight - 8.f }); // for leaving 4 pixels on each side later
+		barEmpty.setPosition({ barX + 4.f, barY + 4.f });
+		barEmpty.setFillColor(paper);
+		window.draw(barEmpty);
+
+		sf::RectangleShape barFill({ (barWidth - 8.f) * happiness / 100.f, barHeight - 8.f });
+		barFill.setPosition({ barX + 4.f, barY + 4.f });
+		barFill.setFillColor(pink);
+		window.draw(barFill);
+
+		drawText(window, font, "HAPPINESS", 18, barX, 2.f, dark);
+		drawText(window, font, "HP " + to_string(happiness) + "/100", 24, barX, barY + 46.f, dark);
+
 		window.display();
 
 	}

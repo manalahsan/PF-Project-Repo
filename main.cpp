@@ -746,6 +746,14 @@ int main()
 				onTime = false;
 				cout << "Task Incomplete" << endl;
 
+				updateHappiness(happiness, -10);
+				missedTasks++;
+				message = "Too slow!  -10 HP";
+				messageTimer.restart();
+				if (happiness == 0) {
+					gameFinished = true;
+				}
+
 				//hide thought bubbles at first
 				b_bowl.setScale(sf::Vector2f(0.0f, 0.0f));
 				b_bed.setScale(sf::Vector2f(0.0f, 0.0f));
